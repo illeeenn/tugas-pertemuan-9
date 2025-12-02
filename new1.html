@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tugas Menambahkan Gambar dan OS</title>
+    <style>
+        body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin: 20px; }
+        #app { max-width: 800px; }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const app = document.getElementById('app');
+        const root = ReactDOM.createRoot(app);
+
+        // array untuk menyimpan data - MENGGUNAKAN URL TES
+        const phoneData = [
+            { 
+                name: "iPhone 17 Pro Max", 
+                price: 43000000, 
+                discount: 50,
+                imageURL: "https://tse1.mm.bing.net/th/id/OIP.FR4gF8S_bZ1nAdfvX1_CYQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",
+                // TAMBAHAN: OS
+                os: "iOS"
+            },
+            { 
+                name: "Samsung S24 Ultra", 
+                price: 25000000, 
+                discount: 30,
+                imageURL: "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6570/6570398_sd.jpg",
+                // TAMBAHAN: OS
+                os: "Android"
+            },
+            { 
+                name: "iPhone 13", 
+                price: 10000000, 
+                discount: 42,
+                imageURL: "https://tse3.mm.bing.net/th/id/OIP.muM3lyNF2vObnlAQZDhoKQHaJP?rs=1&pid=ImgDetMain&o=7&rm=3",
+                // TAMBAHAN: OS
+                os: "iOS"
+            },
+        ];
+
+        // Menerima imageURL dan os sebagai prop
+        function Product({ name, price, discount = 0, imageURL, os}) {
+            const discountedPrice = parseInt(price) - parseInt(price) * (parseInt(discount) / 100);
+            
+            return (
+                <div style={{ overflow: 'auto', marginBottom: '10px' }}>
+                    
+                    {/* TAG GAMBAR */}
+                    <img 
+                        src={imageURL} 
+                        alt={name} 
+                        style={{ 
+                            float: 'left', 
+                            width: '100px', 
+                            height: 'auto', 
+                            marginRight: '15px' 
+                        }}
+                    />
+                    
+                    <h2>{name}</h2>
+                    {/* TAMBAHAN: Menampilkan OS */}
+                    <p>Sistem Operasi: **{os}**</p> 
+                    <p><s>Rp {price}</s> ({discount}%)</p>
+                    <p><b>Rp {discountedPrice}</b></p>
+                    
+                    <hr style={{ clear: 'both' }} /> 
+                </div>
+            );
+        }
+
+        function App() {
+            return (
+                <div>
+                    <h1>Daftar Produk Ponsel 📱</h1>
+                    {phoneData.map((phone, id) => (
+                        <Product
+                            key={id}
+                            name={phone.name}
+                            price={phone.price}
+                            discount={phone.discount}
+                            // MELEWATKAN IMAGE URL SEBAGAI PROPS
+                            imageURL={phone.imageURL}
+                            // MELEWATKAN OS SEBAGAI PROPS
+                            os={phone.os}
+                        ></Product>
+                    ))}
+                </div>
+            );
+        }
+        
+        root.render(<App />);
+    </script>
+</body>
+</html>
